@@ -73,7 +73,7 @@ if (result.IsSuccess)
 
 1. **Clone the Repository:**
    ```bash
-   git clone [https://github.com/yusufkayiss/video-codec.git](https://github.com/yusufkayiss/video-codec.git)
+   git clone https://github.com/yusufkayiss/video-codec.git
    cd video-codec
    ```
 
@@ -153,8 +153,8 @@ if (result.IsSuccess)
 
 1. **Depoyu Klonlayın:**
    ```bash
-   git clone [https://github.com/yusufkayiss/video-codec.git](https://github.com/yusufkayiss/video-codec.git)
-   cd video-codec
+   git clone https://github.com/yusufkayiss/video-codec.git
+    cd video-codec
    ```
 
 2. **Bağımlılıkları Yükleyin ve Derleyin:**

@@ -1,38 +1,49 @@
-# ⚙️ VideoCodec - Core Video Processing Engine (.NET 8)
+# VideoCodec - Core Video Processing Engine (`.NET 8`)
 
-[![.NET Core Codec CI & Tests](https://github.com/yusufkayiss/VideoCodec/actions/workflows/dotnet.yml/badge.svg)](https://github.com/yusufkayiss/VideoCodec/actions/workflows/dotnet.yml)
+[![.NET Core Codec CI & Tests](https://github.com/yusufkayiss/video-codec/actions/workflows/dotnet.yml/badge.svg?branch=main)](https://github.com/yusufkayiss/video-codec/actions/workflows/dotnet.yml)
+![.NET](https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet)
+![C#](https://img.shields.io/badge/C%23-12-239120?logo=csharp)
+![FFmpeg](https://img.shields.io/badge/FFmpeg-Engine-007808?logo=ffmpeg)
+![xUnit](https://img.shields.io/badge/Tests-xUnit-5C2D91)
 
-High-performance video encoding, decoding, and processing core library built with .NET 8.
+High-performance video encoding, decoding, and processing core library built with **.NET 8**, **FFmpeg**, and **SOLID** design principles.
 
 ---
 
-## 🌐 English
+## English
 
-### 🚀 Overview
-A high-performance core engine designed for video encoding, decoding, and format optimization within a distributed architecture. Built with pure business logic and clean design principles.
+### Overview
 
-### 🛠 Tech Stack
-- **Framework**: .NET 8 (C#)
-- **Architecture**: SOLID Principles, Clean Code
-- **Video Processing**: FFmpeg integration
-- **Processing**: Multi-threaded & Asynchronous Core Logic
+`VideoCodec` is a decoupled, high-performance core engine designed for video encoding, decoding, and format optimization within a distributed architecture. Built with pure business logic and clean design principles, it isolates CPU-intensive media transformations from API and message broker layers.
 
-### ✨ Key Features & Responsibilities
-- **High-Performance Processing**: Efficiently optimizes and converts raw or various video formats using FFmpeg.
-- **Decoupled Engine**: Completely isolated from APIs or message broker infrastructure, encapsulating pure business logic.
-- **Extensible Design**: Fully compliant with SOLID principles to easily integrate future video codecs (e.g., H.264, H.265).
-- **Core System Integration**: Handles heavy computational and algorithmic workloads, consumed directly by background Worker Services.
+### Video Processing Ecosystem
 
-### 📐 Architecture Flow
+| Component | Repository | Role | Stack & Responsibility |
+| :--- | :--- | :---: | :--- |
+| **Async Video Platform** | [`video-processing`](https://github.com/yusufkayiss/video-processing) | Producer & Worker | `.NET 8`, `RabbitMQ`, `Worker Service`, `Docker Compose`<br>REST API ingestion, message queue orchestration & background worker execution. |
+| **Core Codec Engine** | [`video-codec`](https://github.com/yusufkayiss/video-codec) | Core Library | `.NET 8`, `C#`, `FFmpeg`, `xUnit`, `SOLID`<br>Decoupled transcoding engine, media info parsing & multi-threaded FFmpeg execution. |
+
+### Architecture Flow
 
 ```mermaid
-flowchart TD
-    Caller[Worker Service / Caller] -->|1. Pass File & Options| Codec[VideoCodec Engine]
-    Codec -->|2. Build FFmpeg Commands| Engine[FFmpeg Core]
-    Engine -->|3. Execute Multi-Threaded Encoding| Output[(Output Video File)]
+graph TD
+    Caller["Worker Service / Caller"] -->|"1. Pass File & Options"| Engine["VideoCodecEngine"]
+    Engine -->|"2. Build FFmpeg Commands"| FFmpeg["FFmpeg Core"]
+    FFmpeg -->|"3. Execute Multi-Threaded Encoding"| Output[("Output Video File")]
+
+    style Engine fill:#143322,stroke:#22c55e,color:#fff
+    style FFmpeg fill:#1e1b4b,stroke:#8b5cf6,color:#fff
+    style Output fill:#161b22,stroke:#30363d,color:#e6edf3
 ```
 
-### 💻 Quick Usage Example
+### Tech Stack & Engineering Highlights
+
+- **Framework & Language:** `.NET 8` (`C#`) with multi-threaded and asynchronous (`async/await`) core processing logic.
+- **FFmpeg Integration:** Efficiently optimizes, parses metadata (`MediaInfoParser`), and converts raw or container video formats.
+- **Decoupled & Extensible Design:** Completely isolated from Web APIs or message broker infrastructure; structured around SOLID principles to integrate additional codecs (e.g., `H.264`, `H.265`) cleanly.
+- **Automated Unit Testing:** Verified via **xUnit** (`VideoCodec.Tests`) and automated **GitHub Actions** CI (`dotnet.yml`).
+
+### Quick Usage Example
 
 ```csharp
 using VideoCodec;
@@ -58,54 +69,101 @@ if (result.IsSuccess)
 }
 ```
 
-### 🔗 System Architecture & Related Projects
-> 💡 **Note**: To see how this core engine integrates into a distributed asynchronous architecture using **RabbitMQ, Docker, and Worker Services**, visit the main project repository: [VideoProcessing Architecture](https://github.com/yusufkayiss/VideoProcessing).
+### Getting Started & Testing
+
+1. **Clone the Repository:**
+   ```bash
+   git clone [https://github.com/yusufkayiss/video-codec.git](https://github.com/yusufkayiss/video-codec.git)
+   cd video-codec
+   ```
+
+2. **Restore Dependencies & Build:**
+   ```bash
+   dotnet restore
+   dotnet build --configuration Release
+   ```
+
+3. **Run Unit Tests (`VideoCodec.Tests`):**
+   ```bash
+   dotnet test --configuration Release
+   ```
 
 ---
 
-## 📍 Türkçe
+## Türkçe
 
-### 🚀 Genel Bakış
-Dağıtık mimariler için tasarlanmış, video dönüştürme ve kodlama (encoding/decoding) işlemlerini yürüten .NET 8 tabanlı **çekirdek motor (core engine)** kütüphanesi.
+### Genel Bakış
 
-### 🛠 Teknolojiler
-- **Framework**: .NET 8 (C#)
-- **Mimari**: SOLID Prensipleri, Temiz Kod
-- **Video İşleme**: FFmpeg entegrasyonu
-- **İşlem Tipi**: Çok İzlekli (Multi-threaded) & Asenkron İş Mantığı
+`VideoCodec`, dağıtık mimariler için tasarlanmış; video dönüştürme, kodlama (`encoding/decoding`) ve format optimizasyonu işlemlerini yürüten **.NET 8** tabanlı çekirdek motor kütüphanesidir. API ve mesaj kuyruğu katmanlarından tamamen izole edilmiş saf iş mantığı ile yüksek işlemci yükü gerektiren medya dönüşümlerini yönetir.
 
-### ✨ Özellikler & Görevler
-- **Yüksek Performanslı İşleme**: FFmpeg gücünü kullanarak ham veya farklı formatlardaki video dosyalarını optimize ederek işler.
-- **Bağımsız Katman**: API veya kuyruk mekanizmalarından bağımsız, saf iş mantığı (Business Logic) ve algoritmaları barındırır.
-- **Genişletilebilir Yapı**: İleride farklı video codec bileşenleri (H.264, H.265 vb.) eklenebilecek şekilde temiz kod prensiplerine (SOLID) uygun tasarlanmıştır.
-- **Sistemdeki Rolü**: Ana sistemdeki Worker Service tarafından tüketilerek arka plandaki asenkron video sıkıştırma ve işleme süreçlerinin matematiksel/algoritmik yükünü sırtlanır.
+### Video İşleme Ekosistemi
 
-### 📐 Mimari Akış
+| Bileşen | GitHub Deposu | Rol | Teknoloji Yığını & Sorumluluk |
+| :--- | :--- | :---: | :--- |
+| **Async Video Platform** | [`video-processing`](https://github.com/yusufkayiss/video-processing) | API & Worker | `.NET 8`, `RabbitMQ`, `Worker Service`, `Docker Compose`<br>REST API üzerinden video kabulü, kuyruk orkestrasyonu ve arka plan işleyici servisi. |
+| **Core Codec Engine** | [`video-codec`](https://github.com/yusufkayiss/video-codec) | Çekirdek Kütüphane | `.NET 8`, `C#`, `FFmpeg`, `xUnit`, `SOLID`<br>Bağımsız transcoding motoru, medya metadata ayrıştırma ve çok izlekli FFmpeg yürütme. |
+
+### Mimari Akış
 
 ```mermaid
-flowchart TD
-    Caller[Worker Service / Çağıran Servis] -->|1. Dosya ve Parametre Gönder| Codec[VideoCodec Engine]
-    Codec -->|2. FFmpeg Komutlarını Oluştur| Engine[FFmpeg Motoru]
-    Engine -->|3. Çok İzlekli Kodlama| Output[(İşlenmiş Video Dosyası)]
+graph TD
+    Caller["Worker Service / Çağıran Servis"] -->|"1. Dosya ve Parametre Gönder"| Engine["VideoCodecEngine"]
+    Engine -->|"2. FFmpeg Komutlarını Oluştur"| FFmpeg["FFmpeg Motoru"]
+    FFmpeg -->|"3. Çok İzlekli Kodlama"| Output[("İşlenmiş Video Dosyası")]
+
+    style Engine fill:#143322,stroke:#22c55e,color:#fff
+    style FFmpeg fill:#1e1b4b,stroke:#8b5cf6,color:#fff
+    style Output fill:#161b22,stroke:#30363d,color:#e6edf3
 ```
 
-### 💡 Hızlı Kullanım Örneği
+### Teknolojiler & Öne Çıkan Özellikler
+
+- **Framework ve Dil:** Çok izlekli (multi-threaded) ve asenkron (`async/await`) iş mantığına sahip `.NET 8` (`C#`) altyapısı.
+- **FFmpeg Entegrasyonu:** Ham veya farklı formatlardaki video dosyalarını optimize eder, medya bilgilerini (`MediaInfoParser`) ayrıştırır ve dönüştürür.
+- **Bağımsız ve Genişletilebilir Mimari:** Web API veya kuyruk altyapısından tamamen bağımsızdır; ileride yeni codec bileşenleri (`H.264`, `H.265` vb.) kolayca eklenecek şekilde SOLID prensiplerine uygun tasarlanmıştır.
+- **Otomatik Birim Testleri:** **xUnit** (`VideoCodec.Tests`) test paketi ve **GitHub Actions** CI hattı (`dotnet.yml`) ile doğrulanır.
+
+### Hızlı Kullanım Örneği
 
 ```csharp
 using VideoCodec;
 
+// Codec motorunu başlat
 var codecEngine = new VideoCodecEngine();
 
+// Kodlama parametrelerini yapılandır
 var options = new EncodingOptions
 {
     InputPath = "girdi.mp4",
-    OutputPath = "cikti_sikitirilmis.mp4",
+    OutputPath = "cikti_sikistirilmis.mp4",
     Resolution = VideoResolution.HD_1080p,
     TargetBitrateKbps = 2500
 };
 
+// İşlemi asenkron olarak yürüt
 var result = await codecEngine.ProcessAsync(options);
+
+if (result.IsSuccess)
+{
+    Console.WriteLine($"İşlem {result.ElapsedTime.TotalSeconds} saniyede tamamlandı");
+}
 ```
 
-### 🔗 Ana Sistem & Mimari
-> 💡 **Not**: Bu motorun RabbitMQ, Docker ve Worker Service kullanılarak asenkron bir mimariyle nasıl entegre edildiğini görmek için ana proje olan [VideoProcessing Asenkron Mimarisi](https://github.com/yusufkayiss/VideoProcessing) reposuna göz atabilirsiniz.
+### Kurulum ve Test
+
+1. **Depoyu Klonlayın:**
+   ```bash
+   git clone [https://github.com/yusufkayiss/video-codec.git](https://github.com/yusufkayiss/video-codec.git)
+   cd video-codec
+   ```
+
+2. **Bağımlılıkları Yükleyin ve Derleyin:**
+   ```bash
+   dotnet restore
+   dotnet build --configuration Release
+   ```
+
+3. **Birim Testlerini Çalıştırın (`VideoCodec.Tests`):**
+   ```bash
+   dotnet test --configuration Release
+   ```

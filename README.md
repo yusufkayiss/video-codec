@@ -154,7 +154,7 @@ if (result.IsSuccess)
 1. **Depoyu Klonlayın:**
    ```bash
    git clone https://github.com/yusufkayiss/video-codec.git
-    cd video-codec
+   cd video-codec
    ```
 
 2. **Bağımlılıkları Yükleyin ve Derleyin:**

@@ -1,0 +1,41 @@
+# Visual Studio / VS Code
+.vs/
+.vscode/
+*.user
+*.userosscache
+*.suo
+*.sln.docstates
+*.vsidx
+*.dtbcache.v2
+*.futdcache.v2
+DocumentLayout.json
+DocumentLayout.backup.json
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# .NET build & publish ciktilari
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+[Pp]ublish/
+[Ll]og/
+[Ll]ogs/
+TestResults/
+*.trx
+*.coverage
+*.nupkg
+*.snupkg
+*.pdb
+
+# Yerel indirilen araclar ve kurulum ciktilari
+ffmpeg.exe
+ffprobe.exe
+installer/Output/
+
+# Isletim sistemi
+Thumbs.db
+Desktop.ini
+.DS_Store

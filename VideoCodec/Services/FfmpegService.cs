@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.IO.Compression;
 using System.Net.Http;
 using System.Text.RegularExpressions;
@@ -10,7 +10,7 @@ public sealed class FfmpegService
 {
     private static readonly HttpClient Http = new();
 
-    // Bu metot, arka planda görünmez bir komut satırı açarak FFmpeg video motorunun sistemde yüklü ve çalışmaya hazır olup olmadığını test eder.
+    // Bu metot, arka planda gÃ¶rÃ¼nmez bir komut satÄ±rÄ± aÃ§arak FFmpeg video motorunun sistemde yÃ¼klÃ¼ ve Ã§alÄ±ÅŸmaya hazÄ±r olup olmadÄ±ÄŸÄ±nÄ± test eder.
     public bool IsFfmpegAvailable()
     {
         try
@@ -39,7 +39,7 @@ public sealed class FfmpegService
         }
     }
 
-    // Bu metot, verilen medya dosyasını FFmpeg ile analiz ederek süre, çözünürlük ve kodek bilgilerini asenkron olarak okur.
+    // Bu metot, verilen medya dosyasÄ±nÄ± FFmpeg ile analiz ederek sÃ¼re, Ã§Ã¶zÃ¼nÃ¼rlÃ¼k ve kodek bilgilerini asenkron olarak okur.
     public async Task<MediaInfoResult> ProbeMediaAsync(string inputFile, CancellationToken cancellationToken)
     {
         var ffmpegExe = ResolveFfmpegPath();
@@ -76,7 +76,7 @@ public sealed class FfmpegService
         return MediaInfoParser.Parse(stderr);
     }
 
-    // Bu metot, verilen FFmpeg parametreleriyle dönüştürme işlemini başlatır ve ilerleme durumunu asenkron olarak bildirir.
+    // Bu metot, verilen FFmpeg parametreleriyle dÃ¶nÃ¼ÅŸtÃ¼rme iÅŸlemini baÅŸlatÄ±r ve ilerleme durumunu asenkron olarak bildirir.
     public async Task RunAsync(
         string args,
         TimeSpan totalDuration,
@@ -127,11 +127,11 @@ public sealed class FfmpegService
         await process.WaitForExitAsync(cancellationToken);
         if (process.ExitCode != 0)
         {
-            throw new InvalidOperationException("FFmpeg işlemi başarısız oldu. FFmpeg kurulumu ve codec desteklerini kontrol edin.");
+            throw new InvalidOperationException("FFmpeg iÅŸlemi baÅŸarÄ±sÄ±z oldu. FFmpeg kurulumu ve codec desteklerini kontrol edin.");
         }
     }
 
-    // Bu metot, FFmpeg bağımlılığını internetten otomatik indirir, arşivden çıkarır ve proje dizinine kurar.
+    // Bu metot, FFmpeg baÄŸÄ±mlÄ±lÄ±ÄŸÄ±nÄ± internetten otomatik indirir, arÅŸivden Ã§Ä±karÄ±r ve proje dizinine kurar.
     public async Task DownloadAndInstallFfmpegAsync(
         CancellationToken cancellationToken,
         Action<string> setStatus,
@@ -155,7 +155,7 @@ public sealed class FfmpegService
             setProgress(0);
             await DownloadFileWithProgressAsync(ffmpegZipUrl, zipPath, setStatus, setProgress, cancellationToken);
 
-            setStatus("FFmpeg arşivi çıkarılıyor...");
+            setStatus("FFmpeg arÅŸivi Ã§Ä±karÄ±lÄ±yor...");
             setProgress(100);
 
             ZipFile.ExtractToDirectory(zipPath, extractDir, true);
@@ -166,10 +166,10 @@ public sealed class FfmpegService
 
             if (string.IsNullOrWhiteSpace(ffmpegExe))
             {
-                throw new InvalidOperationException("İndirilen arşivde ffmpeg.exe bulunamadı.");
+                throw new InvalidOperationException("Ä°ndirilen arÅŸivde ffmpeg.exe bulunamadÄ±.");
             }
 
-            setStatus("FFmpeg kopyalanıyor...");
+            setStatus("FFmpeg kopyalanÄ±yor...");
             var finalExe = Path.Combine(toolsDir, "ffmpeg.exe");
             File.Copy(ffmpegExe, finalExe, true);
         }
@@ -195,8 +195,8 @@ public sealed class FfmpegService
         }
     }
 
-    // Bu metot, FFmpeg konsol çıktısındaki zaman bilgisini Regex ile okuyarak yüzde cinsinden ilerleme oranını hesaplar.
-    private static void UpdateProgress(TimeSpan totalDuration, string ffmpegLogLine, Action<int> onProgress)
+    // Bu metot, FFmpeg konsol Ã§Ä±ktÄ±sÄ±ndaki zaman bilgisini Regex ile okuyarak yÃ¼zde cinsinden ilerleme oranÄ±nÄ± hesaplar.
+    internal static void UpdateProgress(TimeSpan totalDuration, string ffmpegLogLine, Action<int> onProgress)
     {
         if (totalDuration <= TimeSpan.Zero)
         {
@@ -218,7 +218,7 @@ public sealed class FfmpegService
         onProgress(percent);
     }
 
-    // Bu metot, belirtilen URL'deki dosyayı arabelleğe alarak indirir ve indirme yüzdesini canlı olarak bildirir.
+    // Bu metot, belirtilen URL'deki dosyayÄ± arabelleÄŸe alarak indirir ve indirme yÃ¼zdesini canlÄ± olarak bildirir.
     private static async Task DownloadFileWithProgressAsync(
         string url,
         string targetPath,
@@ -255,7 +255,7 @@ public sealed class FfmpegService
         }
     }
 
-    // Bu metot, FFmpeg çalıştırılabilir dosyasının sistemdeki yerini varsayılan dizinlerde arayarak tespit eder.
+    // Bu metot, FFmpeg Ã§alÄ±ÅŸtÄ±rÄ±labilir dosyasÄ±nÄ±n sistemdeki yerini varsayÄ±lan dizinlerde arayarak tespit eder.
     private static string ResolveFfmpegPath()
     {
         var local = Path.Combine(AppContext.BaseDirectory, "ffmpeg.exe");
@@ -273,7 +273,7 @@ public sealed class FfmpegService
         return "ffmpeg";
     }
 
-    // Bu metot, belirtilen dosyayı güvenli bir şekilde silmeye çalışır; silme sırasında hata oluşursa süreci aksatmaz.
+    // Bu metot, belirtilen dosyayÄ± gÃ¼venli bir ÅŸekilde silmeye Ã§alÄ±ÅŸÄ±r; silme sÄ±rasÄ±nda hata oluÅŸursa sÃ¼reci aksatmaz.
     private static void TryDeleteFile(string filePath)
     {
         try
